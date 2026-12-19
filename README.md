@@ -17,12 +17,25 @@ SDK N4A **CommonProducts** : cycle de vie produit, catalogue, pricebooks, codes-
 
 ## Installation
 
+Les deux packages ne sont pas publiés sur npm : ils s'installent **depuis GitHub**, et sont compilés automatiquement à l'installation (script `prepare`).
+
 ```bash
-npm install @n4a/common-products @n4a/commonbase zod
+npm install zod github:Laycos/CommonBase github:Laycos/CommonProduct#v0.1.0
 # optionnels : react (hooks), @zxing/library (décodage caméra sans BarcodeDetector)
 ```
 
-`@n4a/commonbase` n'étant pas publié sur un registre, ce dépôt utilise pour ses tests un instantané empaqueté dans `vendor/` (voir [vendor/README.md](vendor/README.md)).
+Épinglez toujours une étiquette (`#v0.1.0`) ou un commit, jamais `main`.
+
+### Installation dans Marketor (ou toute autre app)
+
+1. **Accès aux dépôts.** Si `Laycos/CommonBase` et `Laycos/CommonProduct` sont publics, rien à faire. S'ils restent privés, la machine qui installe (poste, CI, Vercel) doit avoir un accès GitHub en lecture à ces deux dépôts (clé SSH de déploiement ou jeton dans l'URL git).
+2. **Installation** : `npm install zod github:Laycos/CommonBase github:Laycos/CommonProduct#v0.1.0`.
+3. **Côté serveur uniquement** (route API / server action) : créer l'instance avec `createServerCommonProducts` (Firebase Admin), en construisant le contexte acteur depuis la session vérifiée — voir *Serveur* ci-dessous. Ne jamais importer `@n4a/common-products/server` dans un composant client.
+4. **Côté navigateur** : seulement `@n4a/common-products/browser` (douchette, caméra, étiquettes) et `/react`. Le navigateur appelle les routes serveur de l'app pour toute écriture réelle.
+5. **Index Firestore** : créer les index composites listés dans [docs/LIMITATIONS.md](docs/LIMITATIONS.md) avant la mise en service.
+6. **Reprise des données Marketor** : suivre [docs/MARKETOR_MAPPING.md](docs/MARKETOR_MAPPING.md), d'abord dans un espace de démo/staging.
+
+Mise à jour : changer l'étiquette (`#v0.2.0`) puis `npm install` ; lire le [CHANGELOG](CHANGELOG.md) (semver).
 
 ## Démarrage rapide
 

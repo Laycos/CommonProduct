@@ -47,7 +47,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "playground": "node examples/playground/build.mjs --serve",
-    "playground:build": "node examples/playground/build.mjs"
+    "playground:build": "node examples/playground/build.mjs",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "@n4a/commonbase": ">=0.1.0 <0.2.0",
@@ -69,7 +70,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@n4a/commonbase": "file:vendor/n4a-commonbase-0.1.0.tgz",
+    "@n4a/commonbase": "git+https://github.com/Laycos/CommonBase.git#25eaf08ab336e81549b57284b7827be13f116905",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

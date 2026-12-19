@@ -7,6 +7,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) — versions :
 Première pré-version interne.
 
 ### Ajouté
+- Installation depuis GitHub : script `prepare` (compilation à l'installation) ; CommonBase installé depuis `github:Laycos/CommonBase` (plus de copie dans `vendor/`).
 - Contrats Zod (produits, variantes, pricebooks, codes-barres, stock, ventes, retours, événements, erreurs), version de contrat 1.
 - Persistance via CommonBase : `DataSpaceStore`/`UnitOfWork`, lots atomiques à préconditions de révision, idempotence, outbox et audit dans le même lot.
 - Liaisons CommonBase : LOCAL (démo), CLOUD client (démo, un data space), mémoire (tests), `FirestoreAdminStorageAdapter` serveur faisant foi.
