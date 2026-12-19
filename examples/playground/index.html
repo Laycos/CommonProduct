@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CommonProducts — Playground (démo locale)</title>
+<style>
+  :root { --b:#d0d5dd; --t:#101828; --m:#667085; --a:#1d4ed8; --w:#b42318; --ok:#067647; font-family: system-ui, sans-serif; color: var(--t); }
+  body { margin:0; background:#f8fafc; }
+  .demo { background:#fef3c7; border-bottom:1px solid #f59e0b; padding:8px 16px; font-weight:600; }
+  main { display:grid; grid-template-columns: minmax(320px,1fr) minmax(320px,1fr); gap:16px; padding:16px; max-width:1200px; margin:auto; }
+  section { background:#fff; border:1px solid var(--b); border-radius:8px; padding:12px 16px; }
+  h2 { font-size:16px; margin:4px 0 12px; }
+  input, select, button { font:inherit; padding:6px 10px; border:1px solid var(--b); border-radius:6px; }
+  button { background:#fff; cursor:pointer; } button.primary { background:var(--a); color:#fff; border-color:var(--a); }
+  table { width:100%; border-collapse:collapse; font-size:14px; } td, th { padding:4px 6px; border-bottom:1px solid #eef0f3; text-align:left; }
+  td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; }
+  .muted { color:var(--m); font-size:13px; } .err { color:var(--w); } .ok { color:var(--ok); }
+  #log { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size:12px; max-height:180px; overflow:auto; background:#0b1220; color:#d1e3ff; padding:8px; border-radius:6px; }
+  video { width:100%; max-height:220px; background:#000; border-radius:6px; display:none; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .label-preview svg { border:1px dashed var(--b); max-width:100%; height:auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="demo" role="status">MODE DÉMO — données dans ce navigateur (CommonBase LOCAL). Aucune vente réelle possible : ventes, stock et prix sont fictifs.</div>
+<main>
+  <section aria-labelledby="scan-h">
+    <h2 id="scan-h">Caisse — scanner un article</h2>
+    <div class="row">
+      <input id="scan" data-scan-target placeholder="Scannez (douchette) ou tapez un code puis Entrée" autocomplete="off" style="flex:1" aria-label="Code-barres" />
+      <button id="cam">Caméra</button>
+    </div>
+    <video id="video" muted playsinline></video>
+    <p class="muted">Essayez : 4006381333931 (huile), 5901234123457 (filtre), 3017620422003 (inconnu, présent dans l'annuaire commun), 2000000000008 (inconnu).</p>
+    <div id="unknown"></div>
+    <table aria-label="Panier"><thead><tr><th>Article</th><th class="n">Qté</th><th class="n">PU</th><th></th></tr></thead><tbody id="cart"></tbody></table>
+    <div class="row" style="margin-top:8px"><strong id="total"></strong><button id="pay" class="primary">Encaisser (démo)</button><button id="clear">Vider</button></div>
+    <div id="sale-msg"></div>
+  </section>
+  <section aria-labelledby="stock-h">
+    <h2 id="stock-h">Stock — Magasin démo</h2>
+    <table><thead><tr><th>SKU</th><th>Article</th><th class="n">Dispo</th><th class="n">Réservé</th><th></th></tr></thead><tbody id="stock"></tbody></table>
+    <div class="row" style="margin-top:8px"><button id="receive">Réceptionner +5 de chaque</button><button id="reset">Réinitialiser la démo</button></div>
+  </section>
+  <section aria-labelledby="label-h">
+    <h2 id="label-h">Étiquettes</h2>
+    <div class="row"><select id="label-item" aria-label="Article"></select><select id="label-tpl" aria-label="Format"><option value="thermal50x30">Thermique 50×30</option><option value="shelf70x35">Gondole 70×35</option><option value="a4_3x8">Planche A4 3×8</option></select><button id="print">Imprimer…</button></div>
+    <div id="label" class="label-preview"></div>
+    <p class="muted">Impression via la boîte de dialogue du système, échelle 100 %. Vérifiez la lecture avec votre douchette (voir docs/HARDWARE_GUIDE.md).</p>
+  </section>
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">Journal (événements outbox)</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="./dist/app.js"></script>
+</body>
+</html>

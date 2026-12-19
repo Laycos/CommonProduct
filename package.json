@@ -1,0 +1,83 @@
+{
+  "name": "@n4a/common-products",
+  "version": "0.1.0",
+  "description": "N4A CommonProducts SDK — product lifecycle, catalogue, pricebooks, barcode, inventory ledger, product sales & returns on top of @n4a/commonbase.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "import": "./dist/contracts/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "import": "./dist/browser/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "playground": "node examples/playground/build.mjs --serve",
+    "playground:build": "node examples/playground/build.mjs"
+  },
+  "peerDependencies": {
+    "@n4a/commonbase": ">=0.1.0 <0.2.0",
+    "@zxing/library": ">=0.21.0",
+    "react": ">=18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@zxing/library": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@n4a/commonbase": "file:vendor/n4a-commonbase-0.1.0.tgz",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@zxing/library": "^0.21.3",
+    "esbuild": "^0.24.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.6",
+    "vitest": "^3.2.7"
+  }
+}
