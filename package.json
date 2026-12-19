@@ -70,7 +70,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@n4a/commonbase": "git+https://github.com/Laycos/CommonBase.git#25eaf08ab336e81549b57284b7827be13f116905",
+    "@n4a/commonbase": "git+https://github.com/Laycos/CommonBase.git#v0.1.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

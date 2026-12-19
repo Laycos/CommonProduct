@@ -20,16 +20,16 @@ SDK N4A **CommonProducts** : cycle de vie produit, catalogue, pricebooks, codes-
 Les deux packages ne sont pas publiés sur npm : ils s'installent **depuis GitHub**, et sont compilés automatiquement à l'installation (script `prepare`).
 
 ```bash
-npm install zod github:Laycos/CommonBase github:Laycos/CommonProduct#v0.1.0
+npm install zod github:Laycos/CommonBase#v0.1.0 github:Laycos/CommonProduct#v0.1.0
 # optionnels : react (hooks), @zxing/library (décodage caméra sans BarcodeDetector)
 ```
 
-Épinglez toujours une étiquette (`#v0.1.0`) ou un commit, jamais `main`.
+Épinglez toujours une étiquette (`#v0.1.0`) ou un commit, jamais `main`, pour les deux dépôts.
 
 ### Installation dans Marketor (ou toute autre app)
 
 1. **Accès aux dépôts.** Si `Laycos/CommonBase` et `Laycos/CommonProduct` sont publics, rien à faire. S'ils restent privés, la machine qui installe (poste, CI, Vercel) doit avoir un accès GitHub en lecture à ces deux dépôts (clé SSH de déploiement ou jeton dans l'URL git).
-2. **Installation** : `npm install zod github:Laycos/CommonBase github:Laycos/CommonProduct#v0.1.0`.
+2. **Installation** : `npm install zod github:Laycos/CommonBase#v0.1.0 github:Laycos/CommonProduct#v0.1.0`.
 3. **Côté serveur uniquement** (route API / server action) : créer l'instance avec `createServerCommonProducts` (Firebase Admin), en construisant le contexte acteur depuis la session vérifiée — voir *Serveur* ci-dessous. Ne jamais importer `@n4a/common-products/server` dans un composant client.
 4. **Côté navigateur** : seulement `@n4a/common-products/browser` (douchette, caméra, étiquettes) et `/react`. Le navigateur appelle les routes serveur de l'app pour toute écriture réelle.
 5. **Index Firestore** : créer les index composites listés dans [docs/LIMITATIONS.md](docs/LIMITATIONS.md) avant la mise en service.

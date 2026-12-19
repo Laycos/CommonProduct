@@ -14,7 +14,7 @@ Aucun matériel n'était disponible dans l'environnement de développement :
 
 - La portée cloud de CommonBase est **par utilisateur** (`ownerId = uid`, imposée par les règles) : un catalogue/stock partagé par plusieurs utilisateurs d'un locataire n'est pas possible via le SDK Firestore client. Le mode live passe donc par le serveur (`/server`, Admin SDK, owners `ds_{dataSpaceId}`). Une portée « data space partagé » dans CommonBase est recommandée.
 - `LocalStorageAdapter` est atomique dans un onglet ; deux onglets écrivant en même temps ne sont pas sérialisés. Acceptable pour la démo, pas pour la production.
-- CommonBase n'étant pas publié sur npm, il est installé depuis GitHub, épinglé sur un commit (`Laycos/CommonBase#25eaf08`, version 0.1.0) ; la dépendance pair déclarée est `>=0.1.0 <0.2.0`.
+- CommonBase n'étant pas publié sur npm, il est installé depuis GitHub, épinglé sur l'étiquette `Laycos/CommonBase#v0.1.0` (commit `25eaf08`) ; la dépendance pair déclarée est `>=0.1.0 <0.2.0`.
 - **Ce que CommonProducts réutilise de CommonBase** : le port `StorageAdapter` (lectures, `writeBatch` atomique à préconditions de révision), `LocalStorageAdapter`, `NamespaceManager` (chemins Firestore et validation), `serializeData`/`deserializeData`, `fingerprint`, `CommonBaseError`/`isCommonBaseError`, `createCommonBase`/`CommonBaseClient` (liaisons navigateur).
 - **Ce qui reste réimplémenté faute d'export public dans CommonBase 0.1.0** (à remplacer dès que CommonBase les expose) :
   - l'assemblage des enveloppes (révision, horodatages) dans `UnitOfWork` : les repositories CommonBase écrivent une collection à la fois et n'offrent pas de lot multi-collections ;
