@@ -66,21 +66,9 @@ export function sha256Hex(input: string): string {
   return Array.from(h, (x) => x.toString(16).padStart(8, "0")).join("");
 }
 
-/** Canonical JSON (sorted keys, undefined omitted) — stable request fingerprints. */
-export function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
-  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? "null" : canonicalJson(v))).join(",")}]`;
-  const rec = value as Record<string, unknown>;
-  return `{${Object.keys(rec)
-    .filter((k) => rec[k] !== undefined)
-    .sort()
-    .map((k) => `${JSON.stringify(k)}:${canonicalJson(rec[k])}`)
-    .join(",")}}`;
-}
-
-export function fingerprint(value: unknown): string {
-  return sha256Hex(canonicalJson(value));
-}
+// Request/quote fingerprints come from CommonBase (`fingerprint` from @n4a/commonbase).
+// SHA-256 is kept here only for deterministic document ids (unique keys), where
+// collision resistance matters.
 
 /**
  * Deterministic CommonBase object id (pattern [A-Za-z0-9_-]{1,128}) for a

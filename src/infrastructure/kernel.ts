@@ -7,7 +7,8 @@ import { ActorContextSchema, DEFAULT_ROLE_PERMISSIONS, type ActorContext, type A
 import { ProductError } from "../contracts/errors.js";
 import type { AuditRecord, DomainEvent, EventType, OutboxRecord } from "../contracts/events.js";
 import { CurrencyRegistry, type RoundingMode } from "../domain/decimal.js";
-import { fingerprint, keyId } from "../domain/hash.js";
+import { fingerprint } from "@n4a/commonbase";
+import { keyId } from "../domain/hash.js";
 import { createIdGenerator, type IdGenerator } from "../domain/ids.js";
 import type { CommonBaseBinding, Clock, EnrichmentPort, EventPublisher, ProductDirectoryProvider, TaxPolicy } from "../ports/index.js";
 import { COLLECTIONS, DataSpaceStore, type UnitOfWork } from "./store.js";

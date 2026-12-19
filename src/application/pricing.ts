@@ -14,7 +14,7 @@ import {
 } from "../contracts/pricing.js";
 import type { Product, Variant } from "../contracts/product.js";
 import { formatQty, parseQty, parseScaled, pow10, QTY_SCALE } from "../domain/decimal.js";
-import { fingerprint } from "../domain/hash.js";
+import { fingerprint } from "@n4a/commonbase";
 import { isSellable } from "../domain/lifecycle.js";
 import { computeLine, fmt, overlaps, pickEntry, rankPricebooks, within } from "../domain/pricing.js";
 import type { Kernel } from "../infrastructure/kernel.js";

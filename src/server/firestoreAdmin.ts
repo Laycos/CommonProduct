@@ -10,7 +10,7 @@
  * this package; pass `getFirestore(app)` from your server runtime. Never import
  * this module in a browser bundle.
  */
-import { CommonBaseError } from "@n4a/commonbase";
+import { CommonBaseError, NamespaceManager } from "@n4a/commonbase";
 import type { CommonBaseEntity, ListOptions, Page, QueryFilter, ReadOptions, Scope, StorageAdapter, WriteOp } from "@n4a/commonbase";
 
 /* ---------- structural subset of firebase-admin/firestore ---------- */
@@ -64,7 +64,6 @@ function adapterError(code: AdapterCode, message: string, details: Record<string
 
 const META: Record<string, string> = { $createdAt: "createdAt", $updatedAt: "updatedAt", $revision: "revision", $schemaVersion: "schemaVersion" };
 const ENVELOPE_KEYS = ["id", "appId", "ownerId", "collection", "schemaVersion", "revision", "createdAt", "updatedAt", "migrationId", "data"] as const;
-const SEGMENT = /^[A-Za-z0-9_-]{1,128}$/;
 
 export class FirestoreAdminStorageAdapter implements StorageAdapter {
   readonly mode = "CLOUD" as const;
@@ -75,15 +74,18 @@ export class FirestoreAdminStorageAdapter implements StorageAdapter {
     this.max = Math.min(o.maxBatchWrites ?? 500, 500);
   }
 
+  /** Paths and id/collection validation come from CommonBase's NamespaceManager (same layout as its client FirestoreAdapter). */
+  private readonly namespaces = new Map<string, NamespaceManager>();
+  private ns(appId: string): NamespaceManager {
+    let n = this.namespaces.get(appId);
+    if (!n) this.namespaces.set(appId, (n = new NamespaceManager(appId)));
+    return n;
+  }
   private itemsPath(scope: Scope, collection: string): string {
-    for (const [k, v] of [["appId", scope.appId], ["ownerId", scope.ownerId], ["collection", collection]] as const) {
-      if (!SEGMENT.test(v)) throw adapterError("INVALID_ARGUMENT", `invalid ${k} "${v}"`);
-    }
-    return `applications/${scope.appId}/users/${scope.ownerId}/records/${collection}/items`;
+    return this.ns(scope.appId).cloudItemsCollectionPath(scope.ownerId, collection);
   }
   private ref(scope: Scope, collection: string, id: string): AdminDocumentRef {
-    if (!SEGMENT.test(id)) throw adapterError("INVALID_ARGUMENT", `invalid id "${id}"`);
-    return this.fs.doc(`${this.itemsPath(scope, collection)}/${id}`);
+    return this.fs.doc(this.ns(scope.appId).cloudRecordPath(scope.ownerId, collection, id));
   }
 
   private fromSnap(s: AdminSnapshot, scope: Scope): CommonBaseEntity | null {
